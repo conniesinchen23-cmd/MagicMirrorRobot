@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e9">
+    <title>熊熊魔鏡｜本機互動儀表板</title>
+    <link rel="stylesheet" href="/assets/style.css?v=mirror-layout-20260829">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="dashboard-grid mirror-layout" aria-label="熊熊魔鏡儀表板">
+        <aside class="column-stack left-stack">
+          <header class="topbar">
+            <div class="brand-block">
+              <div class="brand-avatar" aria-hidden="true">
+                <img src="/assets/mascot-bear.jpg" alt="">
+              </div>
+              <div>
+                <p class="eyebrow">LOCAL · PRIVATE MIRROR</p>
+                <h1>熊熊魔鏡</h1>
+                <p id="greeting" class="brand-greeting">正在準備陪伴你</p>
+              </div>
+            </div>
+
+            <div class="top-controls">
+              <div class="privacy-indicators" aria-label="感測器狀態">
+                <span id="camera-chip" class="sensor-chip is-pending">
+                  <span class="sensor-dot"></span><span>相機準備中</span>
+                </span>
+                <span id="mic-chip" class="sensor-chip is-off">
+                  <span class="sensor-dot"></span><span>麥克風關閉</span>
+                </span>
+              </div>
+              <button id="privacy-toggle" class="outline-button" type="button">暫停感測</button>
+            </div>
+          </header>
+
+          <section class="panel important-panel" aria-labelledby="important-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TODAY</p>
+                <h2 id="important-heading">重要資訊</h2>
+              </div>
+              <span class="more-mark" aria-hidden="true">•••</span>
+            </div>
+            <ul id="alerts-list" class="alert-list">
+              <li class="alert-item is-info">
+                <span class="alert-icon" aria-hidden="true">i</span>
+                <span>本機模式已啟動；影像只用於即時偵測。</span>
+              </li>
+              <li class="alert-item is-pending">
+                <span class="alert-icon" aria-hidden="true">◌</span>
+                <span>正在等待攝影機授權。</span>
+              </li>
+            </ul>
+            <p id="privacy-description" class="privacy-note">
+              不儲存原始影像或音訊；待辦與文字對話會保存在本機資料庫。
+            </p>
+          </section>
+
+          <section class="news-ticker-panel" aria-labelledby="news-heading">
+            <div class="ticker-label">
+              <span aria-hidden="true">📰</span>
+              <div>
+                <p class="eyebrow">CNA RSS · LATEST HEADLINES</p>
+                <h2 id="news-heading">即時新聞</h2>
+              </div>
+            </div>
+            <div class="news-viewport" aria-live="polite">
+              <div id="news-track" class="news-track">
+                <span class="news-placeholder">正在讀取中央社最新新聞…</span>
+              </div>
+            </div>
+            <span id="news-status" class="data-status is-pending">載入中</span>
+          </section>
+
+          <section class="panel face-panel" aria-labelledby="face-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">VISION</p>
+                <h2 id="face-heading">互動感測</h2>
+              </div>
+              <span id="face-presence" class="presence-badge is-pending">等待相機</span>
+            </div>
+
+            <div class="face-visual" aria-hidden="true">
+              <span class="corner corner-top-left"></span>
+              <span class="corner corner-top-right"></span>
+              <span class="corner corner-bottom-left"></span>
+              <span class="corner corner-bottom-right"></span>
+              <div class="face-orb">
+                <span class="orb-eye orb-eye-left"></span>
+                <span class="orb-eye orb-eye-right"></span>
+                <span class="orb-smile"></span>
+              </div>
+              <span id="face-activity" class="scan-line"></span>
+            </div>
+
+            <dl class="metric-grid">
+              <div><dt>鏡前人數</dt><dd id="face-count">--</dd></div>
+              <div><dt>表情訊號</dt><dd id="expression-value">--</dd></div>
+              <div><dt>動作訊號</dt><dd id="gesture-value">--</dd></div>
+            </dl>
+            <p id="face-detail" class="subtle-copy">
+              支援微笑、點頭與搖頭的互動訊號，不做身分或情緒判定。
+            </p>
+            <button id="camera-retry" class="text-button" type="button" hidden>重新開啟相機</button>
+          </section>
+
+          <section class="panel data-panel market-section" aria-labelledby="markets-heading">
+            <div class="panel-heading data-heading">
+              <div>
+                <p class="eyebrow">LATEST AVAILABLE DATA</p>
+                <h2 id="markets-heading">全球市場</h2>
+              </div>
+              <div class="data-heading-meta">
+                <span id="markets-updated-at" class="data-meta">資料載入中</span>
+                <span id="markets-status" class="data-status is-pending">載入中</span>
+              </div>
+            </div>
+            <div id="market-grid" class="market-grid" aria-live="polite">
+              <p class="data-empty">正在讀取最新可取得行情…</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="hero-column" aria-label="熊熊與今日任務">
+          <section class="panel task-panel" aria-labelledby="tasks-heading">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">PLAN</p>
+                <h2 id="tasks-heading">今日任務 <span id="task-counter" class="count-pill">0</span></h2>
+              </div>
+              <span class="task-hint">文字或說話都能新增</span>
+            </div>
+            <form id="quick-task-form" class="quick-task-form">
+              <label class="visually-hidden" for="quick-task-input">新增待辦</label>
+              <input id="quick-task-input" type="text" maxlength="160" placeholder="例如：新增待辦：完成論文摘要">
+              <button class="round-add-button" type="submit" aria-label="新增待辦">＋</button>
+            </form>
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+          </section>
+
+          <section id="mascot-stage" class="mascot-stage" data-state="idle" aria-labelledby="mascot-title">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <div class="orbit orbit-three" aria-hidden="true"></div>
+            <div class="mascot-copy">
+              <p id="interaction-label" class="eyebrow">BEAR IS IDLE</p>
+              <h2 id="mascot-title">熊熊在這裡</h2>
+            </div>
+            <p id="mascot-speech" class="mascot-speech" aria-live="polite">
+              看著鏡頭、微笑或點頭，我會用動作回應你。
+            </p>
+            <div class="bear-platform" aria-hidden="true">
+              <span class="platform-glow"></span>
+              <img class="mascot-image" src="/assets/mascot-bear.jpg" alt="">
+              <span class="wave-mark wave-one">⌁</span>
+              <span class="wave-mark wave-two">⌁</span>
+            </div>
+            <div class="state-legend" aria-hidden="true">
+              <span class="legend-dot"></span>
+              <span>即時互動，不保存畫面</span>
+            </div>
+          </section>
+
+          <section class="conversation-dock" aria-label="和熊熊對話">
+            <div class="dock-status">
+              <span id="conversation-state" class="conversation-state">待機中</span>
+              <p id="live-transcript" class="live-transcript">按下麥克風後，會在這裡顯示即時文字。</p>
+            </div>
+            <form id="conversation-form" class="conversation-form">
+              <label class="visually-hidden" for="conversation-input">輸入要對熊熊說的話</label>
+              <input id="conversation-input" type="text" maxlength="500" autocomplete="off" placeholder="輸入訊息，或說「新增待辦：完成報告」">
+              <button id="send-message" class="send-button" type="submit">送出</button>
+            </form>
+            <div class="dock-actions">
+              <button id="mic-toggle" class="control-button" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> 說話</button>
+              <button id="speaker-toggle" class="control-button" type="button" aria-pressed="false"><span aria-hidden="true">⌁</span> 熊熊語音</button>
+            </div>
+            <div id="pending-action" class="pending-action" hidden>
+              <p id="pending-action-text"></p>
+              <div class="pending-buttons">
+                <button id="pending-confirm" class="confirm-button" type="button">確認新增</button>
+                <button id="pending-cancel" class="cancel-button" type="button">先不要</button>
+              </div>
+            </div>
+            <p id="status-error" class="status-error" role="status" hidden></p>
+          </section>
+        </section>
+
+        <aside class="column-stack right-stack">
+          <section class="panel time-panel" aria-labelledby="time-heading">
+            <div class="time-topline">
+              <span class="weather-symbol" aria-hidden="true">☀</span>
+              <span id="weather-status">天氣服務尚未設定</span>
+            </div>
+            <time id="clock" class="clock" aria-labelledby="time-heading">--:--</time>
+            <time id="date" class="date">載入日期中</time>
+            <h2 id="time-heading" class="visually-hidden">時間</h2>
+          </section>
+
+          <section class="panel data-panel weather-section" aria-labelledby="weather-heading">
+            <div class="panel-heading data-heading">
+              <div>
+                <p class="eyebrow">OPEN-METEO · TAIWAN</p>
+                <h2 id="weather-heading">六都天氣</h2>
+              </div>
+              <div class="data-heading-meta">
+                <span id="weather-updated-at" class="data-meta">資料載入中</span>
+                <span id="weather-module-status" class="data-status is-pending">載入中</span>
+              </div>
+            </div>
+            <div id="weather-grid" class="weather-grid" aria-live="polite">
+              <p class="data-empty">正在讀取六都天氣…</p>
+            </div>
+          </section>
+
+          <section class="panel conversation-panel" aria-labelledby="conversation-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DIALOGUE</p>
+                <h2 id="conversation-heading">對話儀表板</h2>
+              </div>
+              <span id="conversation-count" class="count-pill">0</span>
+            </div>
+            <ol id="conversation-history" class="conversation-history" aria-live="polite"></ol>
+            <p class="subtle-copy">只會顯示並保存文字對話，不保留錄音。</p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <video id="camera-source" class="camera-source" autoplay muted playsinline></video>
+    <script src="/assets/app.js?v=mirror-layout-20260829"></script>
+  </body>
+</html>

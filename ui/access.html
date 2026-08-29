@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e9">
+    <title>熊熊魔鏡｜輸入通行碼</title>
+    <link rel="stylesheet" href="/assets/access.css">
+  </head>
+  <body>
+    <main class="access-shell">
+      <section class="access-card" aria-labelledby="access-title">
+        <div class="bear-avatar" aria-hidden="true">
+          <img src="/assets/mascot-bear.jpg" alt="">
+        </div>
+        <p class="eyebrow">PRIVATE MIRROR ROOM</p>
+        <h1 id="access-title">熊熊魔鏡</h1>
+        <p class="intro">這是一個受邀使用的魔鏡空間。請輸入分享者提供的通行碼。</p>
+
+        <form id="access-form" class="access-form">
+          <label for="access-code">通行碼</label>
+          <input
+            id="access-code"
+            name="access-code"
+            type="password"
+            inputmode="text"
+            autocomplete="one-time-code"
+            maxlength="128"
+            required
+            autofocus
+          >
+          <button id="access-submit" type="submit">進入魔鏡</button>
+        </form>
+        <p id="access-message" class="access-message" role="status" aria-live="polite"></p>
+
+        <p class="privacy-copy">通行碼不會儲存在此頁面。進入後，相機與麥克風仍須由你的瀏覽器個別允許。</p>
+      </section>
+    </main>
+    <script src="/assets/access.js"></script>
+  </body>
+</html>
