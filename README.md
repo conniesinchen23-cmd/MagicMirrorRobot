@@ -1,4 +1,12 @@
-# Magic Mirror Robot Assistant
+# 🪞 MagicMirrorRobot
+
+AI-powered Magic Mirror Robot Assistant built with Python, FastAPI, computer vision, voice interaction, weather, market data, and real-time news.
+
+## 🌐 Live Demo
+
+🚀 **[Open Magic Mirror Robot](https://magicmirrorrobot.onrender.com)**
+
+> Hosted on Render Free. The service may take a short time to wake up after being idle.
 
 ## 專案介紹
 
